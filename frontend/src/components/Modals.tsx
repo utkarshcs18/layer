@@ -61,7 +61,7 @@ export function ConnectRepoModal({
             <input
               type="url"
               required
-              placeholder="https://github.com/fastapi/fastapi"
+              placeholder="https://github.com/username/repo-name"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
@@ -232,7 +232,7 @@ export function BYOKSettingsModal({
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  OpenAI-Compatible Base URL
+                  Compatible Base URL
                 </label>
                 <input
                   type="url"
