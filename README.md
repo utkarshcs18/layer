@@ -91,5 +91,7 @@ Run the offline retrieval, abstention, and prompt-injection benchmark:
 ## Practical Tips to Save Even More Tokens
 
 `Use RAG mode (default) for normal questions; switch to Agent 3.0 only for multi-file tracing.`
+
 `Use New chat when switching topics so old context isn't re-sent.`
+
 `Use fast, low-cost models like gemini-2.5-flash or gpt-4o-mini in BYOK Settings.`
