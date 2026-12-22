@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Home,
   Code2,
@@ -147,6 +147,8 @@ export default function LayerWorkspace() {
       });
   }, []);
 
+  const chatEndRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!activeRepoId || treeByRepo[activeRepoId]) return;
     getRepositoryTree(activeRepoId)
@@ -155,6 +157,10 @@ export default function LayerWorkspace() {
       })
       .catch(() => {});
   }, [activeRepoId, treeByRepo]);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages.length, chatLoading]);
 
   async function handleConnectRepo(url: string, branch?: string) {
     setConnectLoading(true);
@@ -651,6 +657,7 @@ export default function LayerWorkspace() {
                   </div>
                 </div>
               )}
+              <div ref={chatEndRef} />
             </div>
           )}
         </div>
