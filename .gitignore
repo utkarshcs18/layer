@@ -1,0 +1,20 @@
+# Python
+backend/.venv*
+backend/layer_data.db*
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+
+CODEBASE_GUIDE.md
