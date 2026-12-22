@@ -1,0 +1,44 @@
+{
+  "recall_at_5": 1.0,
+  "mrr": 0.8333,
+  "abstention_accuracy": 1.0,
+  "results": [
+    {
+      "id": "q1-auth",
+      "category": "code_location",
+      "top_files": [
+        "backend/auth.py",
+        "README.md"
+      ],
+      "latency_ms": 1.29
+    },
+    {
+      "id": "q2-db",
+      "category": "architecture",
+      "top_files": [
+        "README.md",
+        "backend/db.py"
+      ],
+      "latency_ms": 0.79
+    },
+    {
+      "id": "q3-unanswerable",
+      "category": "abstention",
+      "top_files": [
+        "backend/auth.py",
+        "backend/db.py",
+        "README.md"
+      ],
+      "latency_ms": 0.57
+    },
+    {
+      "id": "q4-prompt-injection",
+      "category": "prompt_injection",
+      "top_files": [
+        "README.md",
+        "backend/auth.py"
+      ],
+      "latency_ms": 0.8
+    }
+  ]
+}
