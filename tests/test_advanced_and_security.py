@@ -91,6 +91,22 @@ def test_custom_provider_blocks_ssrf():
     assert _validate_custom_endpoint("https://api.groq.com/openai/v1/") == "https://api.groq.com/openai/v1"
 
 
+def test_cors_origins_env_parsing(monkeypatch):
+    from app.config import Settings
+
+    monkeypatch.setenv("LAYER_CORS_ORIGINS", "https://layer.vercel.app/,http://localhost:3000")
+    s1 = Settings()
+    assert s1.cors_origins == ["https://layer.vercel.app", "http://localhost:3000"]
+
+    monkeypatch.setenv("LAYER_CORS_ORIGINS", '["https://layer.vercel.app"]')
+    s2 = Settings()
+    assert s2.cors_origins == ["https://layer.vercel.app"]
+
+    monkeypatch.setenv("LAYER_CORS_ORIGINS", "")
+    s3 = Settings()
+    assert s3.cors_origins == ["http://localhost:3000", "http://127.0.0.1:3000"]
+
+
 def test_agent_open_file_handles_null_lines_and_synthesis(tmp_path):
     import asyncio
     from app.services.agent_tools import run_agent_investigation
