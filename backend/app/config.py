@@ -1,4 +1,8 @@
-from pydantic_settings import BaseSettings
+import json
+from typing import Annotated
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode
 
 
 class Settings(BaseSettings):
@@ -6,10 +10,24 @@ class Settings(BaseSettings):
 
     app_name: str = "Layer"
     app_version: str = "0.1.0"
-    cors_origins: list[str] = [
+    cors_origins: Annotated[list[str], NoDecode] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ]
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, v):
+        if isinstance(v, list):
+            return v
+        if isinstance(v, str):
+            raw = v.strip()
+            if not raw:
+                return ["http://localhost:3000", "http://127.0.0.1:3000"]
+            if raw.startswith("["):
+                return json.loads(raw)
+            return [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
+        return v
 
     # Repository & indexing limits (DoS & resource protection)
     max_repo_files: int = 500
