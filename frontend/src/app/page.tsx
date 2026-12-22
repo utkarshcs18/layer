@@ -74,7 +74,7 @@ const STARTER_CARDS = [
 ];
 
 export default function LayerWorkspace() {
-  const [activeNav, setActiveNav] = useState<"home" | "code" | "settings">("code");
+  const [activeNav, setActiveNav] = useState<"home" | "code" | "settings">("home");
   const [repos, setRepos] = useState<RepositorySummary[]>([]);
   const [activeRepoId, setActiveRepoId] = useState<string | null>(null);
   const [treeByRepo, setTreeByRepo] = useState<Record<string, RepoFileNode[]>>({});
