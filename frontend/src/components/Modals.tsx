@@ -232,7 +232,7 @@ export function BYOKSettingsModal({
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Compatible Base URL
+                  OpenAI Compatible Base URL
                 </label>
                 <input
                   type="url"
